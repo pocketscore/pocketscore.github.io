@@ -24,9 +24,7 @@ export const Hero: React.FC<HeroProps> = ({ screenshots = [], apkUrl = '', versi
         }
     }, [screenshots.length]);
 
-    const handleDownload = () => {
-        window.open(apkUrl || 'https://github.com/mwarrc/PocketScore/releases/latest', '_blank');
-    };
+    const downloadHref = apkUrl || 'https://github.com/mwarrc/PocketScore/releases/latest';
 
     return (
         <section className={styles.hero}>
@@ -51,13 +49,19 @@ export const Hero: React.FC<HeroProps> = ({ screenshots = [], apkUrl = '', versi
                 </p>
 
                 <div className={styles.actions}>
-                    <Button variant="primary" onClick={handleDownload} className={styles.downloadCall}>
-                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" style={{ marginRight: '8px' }}>
+                    <Button
+                        variant="primary"
+                        href={downloadHref}
+                        className={styles.downloadCall}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" style={{ marginRight: '8px' }} aria-hidden="true" focusable="false">
                             <path d="M10 2V14M10 14L5 9M10 14L15 9M3 18H17" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
                         </svg>
                         Download APK
                     </Button>
-                    <Button variant="outlined" onClick={() => window.open('https://github.com/mwarrc/PocketScore')}>
+                    <Button variant="outlined" href="https://github.com/mwarrc/PocketScore" target="_blank" rel="noopener noreferrer">
                         View on GitHub
                     </Button>
                 </div>
@@ -86,10 +90,12 @@ export const Hero: React.FC<HeroProps> = ({ screenshots = [], apkUrl = '', versi
                                     <Image
                                         key={s.path}
                                         src={s.download_url}
-                                        alt={s.name}
+                                        alt={`PocketScore app screenshot: ${s.name.replace(/\.[^/.]+$/, '').replace(/[-_]+/g, ' ')}`}
                                         fill
+                                        sizes="(max-width: 900px) 80vw, 360px"
                                         className={`${styles.screenshot} ${i === currentImageIndex ? styles.active : ''}`}
                                         unoptimized
+                                        priority={i === 0}
                                     />
                                 ))}
                                 <div className={styles.screenOverlay}></div>

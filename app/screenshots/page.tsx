@@ -7,9 +7,14 @@ import styles from "./screenshots.module.css";
 export const metadata = pageMetadata({
   title: "Screenshots | PocketScore",
   description:
-    "Preview PocketScore for Android. Browse screenshots of the Material 3 Expressive scorekeeping interface and game night features.",
+    "Preview PocketScore for Android. Browse screenshots of the Material 3 scorekeeping interface, match tracking, and game night features.",
   path: "/screenshots",
 });
+
+function screenshotAlt(name: string): string {
+  const base = name.replace(/\.[^/.]+$/, "").replace(/[-_]+/g, " ").trim();
+  return base ? `PocketScore app screenshot - ${base}` : "PocketScore app screenshot";
+}
 
 export default async function ScreenshotsPage() {
     const screenshots = await getScreenshots();
@@ -35,8 +40,9 @@ export default async function ScreenshotsPage() {
                                         <div className={styles.mockScreen}>
                                             <Image
                                                 src={s.download_url}
-                                                alt={s.name}
+                                                alt={screenshotAlt(s.name)}
                                                 fill
+                                                sizes="(max-width: 640px) 90vw, (max-width: 1100px) 45vw, 320px"
                                                 className={styles.image}
                                                 unoptimized
                                             />

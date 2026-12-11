@@ -111,14 +111,18 @@ export const ReleaseList: React.FC<ReleaseListProps> = ({ releases }) => {
                                 {release.assets && release.assets.length > 0 && (
                                     <Button
                                         variant="primary"
-                                        onClick={() => window.open(release.assets[0].browser_download_url)}
+                                        href={release.assets[0].browser_download_url}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
                                     >
                                         Download APK
                                     </Button>
                                 )}
                                 <Button
                                     variant="outlined"
-                                    onClick={() => window.open(release.html_url)}
+                                    href={release.html_url}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
                                 >
                                     View on GitHub
                                 </Button>

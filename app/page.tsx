@@ -38,7 +38,7 @@ export default async function Home() {
         <footer className={styles.footer}>
           <div className={`m3-container ${styles.footerContent}`}>
             <div className={styles.socials}>
-              <a href="https://github.com/mwarrc" target="_blank" rel="noopener noreferrer" className={styles.socialLink}>GitHub</a>
+              <a href="https://github.com/mwarrc/PocketScore" target="_blank" rel="noopener noreferrer" className={styles.socialLink}>GitHub</a>`n              <a href="https://github.com/mwarrc/PocketScore/releases/latest" target="_blank" rel="noopener noreferrer" className={styles.socialLink}>Latest release</a>
              
               <a href="https://instagram.com/mwaririclinton" target="_blank" rel="noopener noreferrer" className={styles.socialLink}>Instagram</a>
             </div>

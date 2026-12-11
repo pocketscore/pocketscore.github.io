@@ -8,7 +8,7 @@ import styles from "./changelog.module.css";
 export const metadata = pageMetadata({
   title: "Changelog | PocketScore",
   description:
-    "Read the PocketScore Android changelog. See every new feature, improvement, and bug fix in each release.",
+    "Read the PocketScore Android changelog. See what's new in each release, including features, improvements, and bug fixes.",
   path: "/changelog",
 });
 
